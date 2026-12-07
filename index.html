@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharleen Jamoza, AI Engineer</title>
+<meta name="description" content="Sharleen Jamoza builds RAG and LLM systems that help Kenyans get answers from their own documents. Two live AI systems, open to AI Engineer roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Back to top"><span class="mono">SJ</span><span>Sharleen Jamoza</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#how">How I build</a>
+    <a href="#experience">Education</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="hero band">
+  <div class="hero-text">
+    <p class="hello">Karibu. Based in Nairobi, open to work.</p>
+    <h1>Sharleen Jamoza <span class="dash">-</span> AI&nbsp;Engineer</h1>
+    <p class="sub">I build RAG systems that help Kenyans get answers from their own documents.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#projects">View my projects</a>
+      <a class="btn" data-link="cv" href="#">Download CV</a>
+      <a class="btn ghost" data-link="github" href="#" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <ul class="proof" aria-label="Highlights">
+      <li><strong>First Class</strong> Software Development</li>
+      <li><strong>2 live</strong> AI systems you can try today</li>
+      <li><strong>Grounded</strong> answers with sources</li>
+    </ul>
+  </div>
+
+  <figure class="hero-pic" aria-label="Illustration of Mwalimu AI answering from class notes">
+    <div class="stage"><div class="win">
+      <div class="win-bar"><i></i><i></i><i></i><span>Mwalimu AI · KCSE Chemistry</span></div>
+      <div class="chat">
+        <p class="q">Describe the fountain experiment for ammonia.</p>
+        <div class="a">
+          <p>A dry flask of ammonia is turned upside down over water with indicator. Ammonia is so soluble that the first drops of water dissolve it, the pressure drops, and water rushes up as a coloured fountain, showing the gas is very soluble and alkaline.</p>
+          <div class="srcs"><span>Form 2 notes · Ammonia</span><span>Figure: set-up of fountain experiment</span></div>
+        </div>
+        <p class="q">Nani alishinda AFCON 2024?</p>
+        <div class="a idk">
+          <p><b>Sijui.</b> I can't find that in your class notes, so I won't guess.</p>
+        </div>
+      </div>
+    </div></div>
+    <figcaption>Illustration of how Mwalimu AI answers: grounded, cited, and honest when the notes don't cover it.</figcaption>
+  </figure>
+</section>
+
+<div class="kikoi" aria-hidden="true"></div>
+
+<!-- 2. MISSION / ABOUT -->
+<section id="about" class="band about">
+  <div class="wrap two">
+    <div>
+      <h2>AI for real Kenyan users, not demos</h2>
+    </div>
+    <div class="mission">
+      <p class="lead">I build AI that works for real Kenyan users: teachers, students, and people who use M-PESA every day.</p>
+      <p>Not AI demos. AI that reads messy PDFs, answers in plain language, and says "I don't know" when it doesn't know.</p>
+      <p>My focus is Retrieval-Augmented Generation (RAG), LLM applications, and practical AI that solves real problems for real people.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PROJECTS (rendered from projects.json) -->
+<section id="projects" class="band projects">
+  <div class="wrap">
+    <h2>Live projects you can try right now</h2>
+    <p class="intro">Both demos are public. Open them on your phone, ask a question, and see what happens.</p>
+    <div id="featured" class="featured" aria-live="polite"></div>
+    <h3 class="planned-title" id="planned-heading" hidden>Building next</h3>
+    <div id="planned" class="planned"></div>
+  </div>
+</section>
+
+<!-- 4. HOW I BUILD + SKILLS -->
+<section id="how" class="band how">
+  <div class="wrap">
+    <h2>How I build RAG, not just demos</h2>
+    <ol class="steps">
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h17l9 9v27H12z" class="f"/><path d="M29 6v9h9" class="s"/><path d="M17 23h16M17 29h16M17 35h10" class="s"/></svg>
+        <h3>Parse messy PDFs</h3>
+        <p>I handle real PDFs with tables, scanned pages, headers and footers, and keep the diagrams teachers rely on.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="9" rx="3" class="f"/><rect x="8" y="20" width="32" height="9" rx="3" class="f2"/><rect x="8" y="32" width="32" height="9" rx="3" class="f"/><path d="M4 18.5h40M4 30.5h40" class="s d"/></svg>
+        <h3>Chunk smart</h3>
+        <p>I test chunk size and overlap so answers don't get cut off halfway through a step or a procedure.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12" class="f"/><path d="M30 30l11 11" class="s w"/><path d="M15 21l4 4 8-8" class="s"/></svg>
+        <h3>Ground every answer</h3>
+        <p>Retrieval first. The LLM answers only from the retrieved context, and every answer carries its sources.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4" class="f"/><path d="M15 17l3 3 6-6M15 30l3 3 6-6" class="s"/><path d="M28 18h6M28 31h6" class="s"/></svg>
+        <h3>Evaluate</h3>
+        <p>I test with 20 real questions, track accuracy, and check it correctly says "I don't know" for out-of-scope questions.</p>
+      </li>
+    </ol>
+
+    <h3 class="sk-title">Skills, and where I've used them</h3>
+    <div class="skills">
+      <div><b>Python</b><span>The language behind both live systems, from ingestion to API.</span></div>
+      <div><b>RAG / LangChain</b><span>Retrieval pipeline that grounds Mwalimu AI's answers in class notes.</span></div>
+      <div><b>LLM prompt engineering</b><span>Rubric prompts that keep the Essay Grader's marking consistent.</span></div>
+      <div><b>PDF parsing</b><span>PyMuPDF and pdfplumber to pull text, tables and figures out of real PDFs.</span></div>
+      <div><b>Vector databases</b><span>ChromaDB as the store for chunked curriculum content.</span></div>
+      <div><b>Embeddings</b><span>Semantic search so a question finds the right passage, not just matching words.</span></div>
+      <div><b>Streamlit / Vercel</b><span>Both projects deployed and public, not stuck on localhost.</span></div>
+      <div><b>Pandas</b><span>Cleaning messy tables into structured data, next for M-PESA statements.</span></div>
+      <div><b>APIs</b><span>LLM APIs plus the backend that serves the Essay Grader's dashboard.</span></div>
+      <div><b>Git / GitHub</b><span>Version control and public code for every project.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. EXPERIENCE / EDUCATION + OPEN TO -->
+<section id="experience" class="band exp">
+  <div class="wrap two">
+    <div>
+      <h2>Education &amp; experience</h2>
+      <ul class="timeline">
+        <li>
+          <h3>BSc Software Development, First Class Honours</h3>
+          <p class="meta">KCA University, Kenya · Graduated 27 November 2026</p>        </li>
+        <li>
+          <h3>Independent AI engineer</h3>
+          <p class="meta">Nairobi · 2026</p>
+          <p>Designed, built and deployed Mwalimu AI and the AI Essay Grader end to end: data ingestion, retrieval, prompting, evaluation and hosting.</p>
+        </li>
+      </ul>
+    </div>
+    <div class="open">
+      <h2>Open to</h2>
+      <p class="lead">I'm currently open to AI Engineer roles where I can ship RAG and LLM systems for real users.</p>
+      <ul class="ticks">
+        <li>Full-time AI Engineer roles, in Nairobi (onsite or hybrid) or remote</li>
+        <li>AI / RAG contract and freelance work</li>
+        <li>AI trainer and evaluator roles</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONTACT -->
+<section id="contact" class="band contact">
+  <div class="wrap two">
+    <div>
+      <h2>Let's talk</h2>
+      <p class="lead">Building something with AI? I'd love to show you how these systems work.</p>
+      <dl class="cinfo">
+        <dt>Email</dt><dd><a data-link="email" href="#"></a> <button type="button" class="copy" id="copyEmail">Copy</button></dd>
+        <dt>GitHub</dt><dd><a data-link="github" href="#" target="_blank" rel="noopener"></a></dd>
+        <dt>LinkedIn</dt><dd><a data-link="linkedin" href="#" target="_blank" rel="noopener"></a></dd>
+        <dt>Location</dt><dd>Nairobi, Kenya · open to onsite or hybrid</dd>
+      </dl>
+    </div>
+    <form id="cform" class="cform" novalidate>
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" name="name" autocomplete="name" required>
+      <label for="cf-org">Company</label>
+      <input id="cf-org" name="org" autocomplete="organization">
+      <label for="cf-msg">Message</label>
+      <textarea id="cf-msg" name="msg" rows="5" required></textarea>
+      <button class="btn primary" type="submit">Write email</button>
+      <p class="fstatus" id="fstatus" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="kikoi" aria-hidden="true"></div>
+  <p>Sharleen Jamoza · AI Engineer · Nairobi</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

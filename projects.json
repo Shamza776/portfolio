@@ -1,0 +1,100 @@
+[
+  {
+    "id": "mwalimu-ai",
+    "status": "live",
+    "title": "Mwalimu AI",
+    "tagline": "AI assistant for teachers and KCSE Chemistry students",
+    "problem": "Teachers and students lose hours digging through long class notes and curriculum PDFs to find one answer, and generic chatbots make things up.",
+    "what": "Ask any Form 1 to 4 Chemistry question in English or Kiswahili. Mwalimu AI retrieves the right passages and diagrams from the class notes, answers in plain language, and shows the sources it used.",
+    "features": [
+      "RAG over real class-note PDFs, so answers come from the document and not from guessing",
+      "Source citations and the original diagrams, so a teacher can check every answer",
+      "Says \"I don't know\" when the answer is not in the notes, instead of hallucinating",
+      "Bilingual English and Kiswahili, with Form and topic filters and a quick quiz mode"
+    ],
+    "fit": "Shows I can build trustworthy AI for non-technical users, on real Kenyan curriculum content (8-4-4 / KCSE).",
+    "tech": [
+      "Python",
+      "LangChain",
+      "ChromaDB",
+      "Embeddings",
+      "Google Gemini",
+      "PDF parsing",
+      "Streamlit"
+    ],
+    "demo": "https://mwalimu-ai-v1.streamlit.app/",
+    "github": "https://github.com/Shamza776/mwalimu-ai",
+    "note": "Free Streamlit hosting: the app may take about 30 seconds to wake up on first visit.",
+    "image": "",
+    "mockup": "chat"
+  },
+  {
+    "id": "ai-essay-grader",
+    "status": "live",
+    "title": "AI Essay Grader",
+    "tagline": "Rubric-based essay marking with instant feedback",
+    "problem": "Teachers mark hundreds of essays by hand, students wait weeks for feedback, and marking is inconsistent from one script to the next.",
+    "what": "A teacher uploads essays and picks a rubric. The AI scores each essay against the rubric's criteria and explains what is strong and what to fix. A dashboard tracks scores per essay and per rubric.",
+    "features": [
+      "Rubric-based grading against criteria the teacher defines, not a random score",
+      "Specific feedback on each essay: strengths, what to fix and how",
+      "Consistent marking, with a hybrid mode that combines AI with the teacher's marking scheme",
+      "Teacher dashboard with rubrics, essay history and class analytics"
+    ],
+    "fit": "Shows I can build AI that evaluates work against clear criteria and gives structured, useful feedback.",
+    "tech": [
+      "Python",
+      "Next.js",
+      "LLM prompt engineering",
+      "Rubric evaluation",
+      "Vercel"
+    ],
+    "demo": "https://ai-essay-grader-five.vercel.app",
+    "github": "https://github.com/Shamza776/ai-essay-grader",
+    "note": "No sign-up needed: press \"Try the demo\" on the sign-in page. The free server can take up to a minute on first load.",
+    "image": "",
+    "mockup": "grader"
+  },
+  {
+    "id": "mpesa-analyzer",
+    "status": "planned",
+    "title": "M-PESA Spending AI Analyzer",
+    "tagline": "Ask your M-PESA statement where your money went",
+    "problem": "M-PESA statements are long, messy PDFs. People can't easily see how much goes to food, rent, fare or airtime.",
+    "what": "Parses M-PESA PDF statements into clean transactions, categorises spending, and answers questions like \"How much did I spend on food in November?\" with RAG.",
+    "features": [],
+    "fit": "Turns messy financial PDFs into data people can question in plain language.",
+    "tech": [
+      "Python",
+      "pdfplumber",
+      "Pandas",
+      "RAG"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "",
+    "image": "",
+    "mockup": ""
+  },
+  {
+    "id": "customer-service-rag",
+    "status": "planned",
+    "title": "Customer Service RAG",
+    "tagline": "FAQ answers from support documents, with sources",
+    "problem": "Support agents and customers search through long policy and FAQ PDFs for one answer.",
+    "what": "RAG over customer service PDFs that answers FAQs with source citations and an \"I don't know\" fallback for anything outside the documents.",
+    "features": [],
+    "fit": "For any support team that answers the same questions every day.",
+    "tech": [
+      "Python",
+      "LangChain",
+      "ChromaDB",
+      "RAG"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "",
+    "image": "",
+    "mockup": ""
+  }
+]
