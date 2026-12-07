@@ -18,7 +18,7 @@ assets/         put Sharleen-Jamoza-CV.pdf and screenshots here
 ## Add a project
 Copy an entry in `projects.json`, change the fields, and set `"status"`:
 - `"live"` → full featured card with Live Demo + GitHub buttons
-- `"planned"` → small "Planned" card under "Building next"
+- `"planned"` → small "Under development" card in the "Under development" section
 
 To promote M-PESA Analyzer when it ships: change its status to `"live"`, add `features`, `demo`, `github`, `note`.
 

@@ -85,7 +85,7 @@ function ProjectCard(p) {
 function PlannedCard(p) {
   return `
   <article class="plcard" id="${esc(p.id)}">
-    <span class="badge plan"><i></i>Planned</span>
+    <span class="badge plan"><i></i>Under development</span>
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.what)}</p>
     ${p.fit ? `<p class="fit">${esc(p.fit)}</p>` : ""}
