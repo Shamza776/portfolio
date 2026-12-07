@@ -46,6 +46,12 @@ const mockups = {
           `<div class="g-row"><span>${n}</span><div class="g-bar"><b style="width:${v}%"></b></div><em>${v}%</em></div>`).join("")}
       </div>
       <div class="g-fb"><b>Strength:</b> clear position in the introduction.<br><b class="fix">Fix:</b> support paragraph 3 with an example.</div>
+    </div><small>Illustration</small>`,
+  web: p => `
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i><span>${esc(p.title)}</span></div>
+      <div class="w-hero"><b>Exchange skills, build community</b><span>Teach what you know. Learn what you don't.</span></div>
+      <div class="w-cards">${["Photography", "Languages", "Coding"].map(t => `<div><i></i>${t}</div>`).join("")}</div>
     </div><small>Illustration</small>`
 };
 
@@ -59,7 +65,7 @@ function ProjectCard(p) {
   <article class="pcard" id="${esc(p.id)}">
     <div class="shot">${shot(p)}</div>
     <div class="pbody">
-      <span class="badge"><i></i>Live demo</span>
+      <span class="badge"><i></i>Live demo</span>${p.context ? `<span class="ctx">${esc(p.context)}</span>` : ""}
       <h3>${esc(p.title)}</h3>
       <p class="tagline">${esc(p.tagline)}</p>
       <p class="prob"><b>The problem</b>${esc(p.problem)}</p>

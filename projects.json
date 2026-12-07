@@ -53,7 +53,36 @@
     "github": "https://github.com/Shamza776/ai-essay-grader",
     "note": "No sign-up needed: press \"Try the demo\" on the sign-in page. The free server can take up to a minute on first load.",
     "image": "",
-    "mockup": "grader"
+    "mockup": "grader",
+    "context": "School project · 2026"
+  },
+  {
+    "id": "e-barter-trade",
+    "status": "live",
+    "context": "Hackathon project · Nairobi 2025",
+    "title": "E-Barter Trade",
+    "tagline": "A skill-exchange platform: trade what you know for what you want to learn",
+    "problem": "People want to learn new skills but paid courses are expensive, while their neighbours already have the skills and would trade.",
+    "what": "Users create a profile, list the skills they can teach, browse skills offered nearby, and message each other to arrange an exchange.",
+    "features": [
+      "Profile creation with skill listings",
+      "Browse and discover skills offered by people in your area",
+      "In-app messaging so users can arrange exchanges",
+      "Responsive React interface built under hackathon time pressure"
+    ],
+    "fit": "Shows I can ship a full user-facing web product quickly, as part of a team.",
+    "tech": [
+      "React",
+      "Vite",
+      "JavaScript",
+      "Responsive UI",
+      "Netlify"
+    ],
+    "demo": "https://gleeful-swan-30ed43.netlify.app",
+    "github": "",
+    "note": "",
+    "image": "",
+    "mockup": "web"
   },
   {
     "id": "mpesa-analyzer",

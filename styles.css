@@ -212,3 +212,12 @@ h1{font-size:clamp(40px,6.4vw,72px);font-weight:800;letter-spacing:-.03em;margin
   .stage{position:relative}
 .stage::before{inset:6% -2% -4% 6%}
 }
+
+/* context label + web mockup */
+.ctx{display:inline-block;font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 14px 10px}
+.w-hero{padding:22px 18px;text-align:center;background:#f6f7fb;display:grid;gap:4px}
+.w-hero b{font:800 18px Manrope,sans-serif;color:#0f1f3d}
+.w-hero span{font-size:13px;color:#4a5673}
+.w-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px}
+.w-cards div{border:1px solid #e3e7f0;border-radius:10px;padding:10px;font-size:12.5px;font-weight:600;color:#0f1f3d;display:grid;gap:6px}
+.w-cards i{height:28px;border-radius:6px;background:#fff4e0}
