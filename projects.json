@@ -34,20 +34,24 @@
     "title": "AI Essay Grader",
     "tagline": "Rubric-based essay marking with instant feedback",
     "problem": "Teachers mark hundreds of essays by hand, students wait weeks for feedback, and marking is inconsistent from one script to the next.",
-    "what": "A teacher uploads essays and picks a rubric. The AI scores each essay against the rubric's criteria and explains what is strong and what to fix. A dashboard tracks scores per essay and per rubric.",
+    "what": "A teacher uploads essays (PDF, scanned pages, images or text) and picks a rubric. Each essay is scored by a rule-based marking scheme, an LLM, or both side by side, with specific feedback per criterion. The teacher reviews flagged essays and approves every final mark.",
     "features": [
-      "Rubric-based grading against criteria the teacher defines, not a random score",
-      "Specific feedback on each essay: strengths, what to fix and how",
-      "Consistent marking, with a hybrid mode that combines AI with the teacher's marking scheme",
-      "Teacher dashboard with rubrics, essay history and class analytics"
+      "Rubric-based grading against criteria and level descriptors the teacher defines, not a random score",
+      "Every AI score must quote the essay as evidence, and quotes are checked against the text",
+      "Bias safeguards: anonymised essays, three independent AI passes, and flags when the AI and marking scheme disagree",
+      "Teacher review and approval, OCR for scanned scripts, batch grading, analytics and CSV/Excel export"
     ],
     "fit": "Shows I can build AI that evaluates work against clear criteria and gives structured, useful feedback.",
     "tech": [
       "Python",
-      "Next.js",
-      "LLM prompt engineering",
-      "Rubric evaluation",
-      "Vercel"
+      "FastAPI",
+      "React",
+      "Vite",
+      "PostgreSQL",
+      "Google Gemini",
+      "Tesseract OCR",
+      "Docker",
+      "Vercel + Render"
     ],
     "demo": "https://ai-essay-grader-five.vercel.app",
     "github": "https://github.com/Shamza776/ai-essay-grader",
