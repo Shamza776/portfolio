@@ -62,7 +62,7 @@ a{color:inherit}
 .hello{display:inline-block;font-size:14px;font-weight:600;color:var(--navy);background:var(--amber-soft);padding:6px 14px;border-radius:999px;margin-bottom:22px}
 :root[data-theme=dark] .hello{color:var(--amber)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hello{color:var(--amber)}}
-h1{font-size:clamp(40px,6.4vw,72px);font-weight:800;letter-spacing:-.03em;margin-bottom:18px}
+h1{font-size:clamp(40px,5.2vw,66px);font-weight:800;letter-spacing:-.03em;margin-bottom:18px}
 .dash{color:var(--amber)}
 .sub{font-size:clamp(19px,2.2vw,24px);line-height:1.45;color:var(--ink2);max-width:30ch;margin-bottom:28px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
@@ -221,3 +221,16 @@ h1{font-size:clamp(40px,6.4vw,72px);font-weight:800;letter-spacing:-.03em;margin
 .w-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px}
 .w-cards div{border:1px solid #e3e7f0;border-radius:10px;padding:10px;font-size:12.5px;font-weight:600;color:#0f1f3d;display:grid;gap:6px}
 .w-cards i{height:28px;border-radius:6px;background:#fff4e0}
+
+/* API illustrations */
+.api{padding:18px;display:grid;gap:10px;font:500 13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.api p,.api pre{margin:0;overflow-wrap:anywhere}
+.api pre{font:inherit;white-space:pre-wrap;background:#0f1f3d;color:#eef2fa;border-radius:12px;padding:12px 14px}
+.call b{display:inline-block;min-width:62px;text-align:center;margin-right:6px;padding:1px 8px;border-radius:6px;font-size:12px;background:#fff0cf;color:#7a4600}
+.call b.get{background:#e7f6ee;color:#14693a}
+.call b.put{background:#e6edfb;color:#1b3f8a}
+.call b.delete{background:#fde8e0;color:#96350c}
+.code{font-family:Inter,sans-serif;font-size:13.5px;color:#4a5673;padding-bottom:8px}
+.code b{color:#14693a}
+.code.no{padding-bottom:0}
+.code.no b{color:#96350c}

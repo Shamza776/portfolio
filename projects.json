@@ -1,57 +1,30 @@
 [
   {
-    "id": "mwalimu-ai",
-    "status": "live",
-    "title": "Mwalimu AI",
-    "tagline": "AI assistant for teachers and KCSE Chemistry students",
-    "problem": "Teachers and students lose hours digging through long class notes and curriculum PDFs to find one answer, and generic chatbots make things up.",
-    "what": "Ask any Form 1 to 4 Chemistry question in English or Kiswahili. Mwalimu AI retrieves the right passages and diagrams from the class notes, answers in plain language, and shows the sources it used.",
-    "features": [
-      "RAG over real class-note PDFs, so answers come from the document and not from guessing",
-      "Source citations and the original diagrams, so a teacher can check every answer",
-      "Says \"I don't know\" when the answer is not in the notes, instead of hallucinating",
-      "Bilingual English and Kiswahili, with Form and topic filters and a quick quiz mode"
-    ],
-    "fit": "Shows I can build trustworthy AI for non-technical users, on real Kenyan curriculum content (8-4-4 / KCSE).",
-    "tech": [
-      "Python",
-      "LangChain",
-      "ChromaDB",
-      "Embeddings",
-      "Google Gemini",
-      "PDF parsing",
-      "Streamlit"
-    ],
-    "demo": "https://mwalimu-ai-v1.streamlit.app/",
-    "github": "https://github.com/Shamza776/mwalimu-ai",
-    "note": "Free Streamlit hosting: the app may take about 30 seconds to wake up on first visit.",
-    "image": "",
-    "mockup": "chat"
-  },
-  {
     "id": "ai-essay-grader",
     "status": "live",
     "title": "AI Essay Grader",
-    "tagline": "Rubric-based essay marking with instant feedback",
-    "problem": "Teachers mark hundreds of essays by hand, students wait weeks for feedback, and marking is inconsistent from one script to the next.",
-    "what": "A teacher uploads essays (PDF, scanned pages, images or text) and picks a rubric. Each essay is scored by a rule-based marking scheme, an LLM, or both side by side, with specific feedback per criterion. The teacher reviews flagged essays and approves every final mark.",
+    "tagline": "A FastAPI and PostgreSQL service for marking essays",
+    "problem": "Marking hundreds of essays takes weeks. The server has to accept messy uploads, run slow grading work, and keep each teacher's data private.",
+    "what": "A REST API behind a React app. Teachers create rubrics, upload essays, grade them one at a time or in batches, then review, approve and export the marks.",
     "features": [
-      "Rubric-based grading against criteria and level descriptors the teacher defines, not a random score",
-      "Every AI score must quote the essay as evidence, and quotes are checked against the text",
-      "Bias safeguards: anonymised essays, three independent AI passes, and flags when the AI and marking scheme disagree",
-      "Teacher review and approval, OCR for scanned scripts, batch grading, analytics and CSV/Excel export"
+      "JWT sign-in, with checks so users can't open each other's essays, rubrics or jobs",
+      "Batch grading in the background, with a progress endpoint and an error log per essay",
+      "Uploads limited by type and size and saved under generated names, with OCR for scanned pages",
+      "Outside AI calls wrapped with timeouts, retries, a fallback model and a daily limit per user",
+      "20+ pytest tests, plus a Docker build and health check in CI"
     ],
-    "fit": "Shows I can build AI that evaluates work against clear criteria and gives structured, useful feedback.",
+    "fit": "Shows I can take an API from data model to tested, containerised deployment.",
     "tech": [
       "Python",
       "FastAPI",
-      "React",
-      "Vite",
       "PostgreSQL",
-      "Google Gemini",
-      "Tesseract OCR",
+      "SQLAlchemy",
+      "Pydantic",
+      "JWT",
+      "pytest",
       "Docker",
-      "Vercel + Render"
+      "GitHub Actions",
+      "Render"
     ],
     "demo": "https://ai-essay-grader-five.vercel.app",
     "github": "https://github.com/Shamza776/ai-essay-grader",
@@ -65,64 +38,72 @@
     "status": "live",
     "context": "Hackathon project · Nairobi 2025",
     "title": "E-Barter Trade",
-    "tagline": "A skill-exchange platform: trade what you know for what you want to learn",
+    "tagline": "An Express and MongoDB API for trading skills",
     "problem": "People want to learn new skills but paid courses are expensive, while their neighbours already have the skills and would trade.",
-    "what": "Users create a profile, list the skills they can teach, browse skills offered nearby, and message each other to arrange an exchange.",
+    "what": "A Node.js API behind a React app. People sign up, list the skills they can teach, find others and message them to arrange an exchange.",
     "features": [
-      "Profile creation with skill listings",
-      "Browse and discover skills offered by people in your area",
-      "In-app messaging so users can arrange exchanges",
-      "Responsive React interface built under hackathon time pressure"
+      "Sign-up and login with bcrypt password hashing and JWT",
+      "Endpoints to create, read, update and delete skill listings",
+      "Conversation and message history stored in MongoDB",
+      "Socket.IO server for live messages"
     ],
-    "fit": "Shows I can ship a full user-facing web product quickly, as part of a team.",
+    "fit": "Shows I can work in Node.js as well as Python, and ship under hackathon time pressure.",
     "tech": [
-      "React",
-      "Vite",
-      "JavaScript",
-      "Responsive UI",
-      "Netlify"
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "Socket.IO",
+      "React"
     ],
     "demo": "https://gleeful-swan-30ed43.netlify.app",
-    "github": "https://github.com/Shamza776/E-BarterTrade",
-    "note": "",
+    "github": "",
+    "note": "The free server can take up to a minute to wake up on first use.",
     "image": "",
-    "mockup": "web"
+    "mockup": "routes"
+  },
+  {
+    "id": "mwalimu-ai",
+    "status": "live",
+    "title": "Mwalimu AI",
+    "tagline": "A question-answering service over Chemistry class notes",
+    "problem": "Teachers and students lose hours digging through long class notes to find one answer they can trust.",
+    "what": "Mwalimu AI finds the right passages in the notes, answers in English or Kiswahili, and shows its sources. I also wrote a FastAPI service for it, so other apps can use the same search and answers.",
+    "features": [
+      "Endpoints for questions, topics, source notes, diagrams and quizzes",
+      "Answers streamed piece by piece, so users aren't left waiting on a blank screen",
+      "Search that combines keywords and meaning over an indexed set of notes",
+      "Models and indexes loaded once at startup, then reused for each request"
+    ],
+    "fit": "Shows I can put a clean API in front of a complex data pipeline.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "ChromaDB",
+      "Streaming responses",
+      "Streamlit"
+    ],
+    "demo": "https://mwalimu-ai-v1.streamlit.app/",
+    "github": "https://github.com/Shamza776/mwalimu-ai",
+    "note": "The public demo runs the Streamlit app, and the API code is in the repo. Free hosting may take about 30 seconds to wake up.",
+    "image": "",
+    "mockup": "stream"
   },
   {
     "id": "mpesa-analyzer",
     "status": "planned",
-    "title": "M-PESA Spending AI Analyzer",
+    "title": "M-PESA Spending Analyzer",
     "tagline": "Ask your M-PESA statement where your money went",
     "problem": "M-PESA statements are long, messy PDFs. People can't easily see how much goes to food, rent, fare or airtime.",
-    "what": "Parses M-PESA PDF statements into clean transactions, categorises spending, and answers questions like \"How much did I spend on food in November?\" with RAG.",
+    "what": "Parses M-PESA PDF statements into clean, categorised transactions, so you can ask how much went to food, rent, fare or airtime.",
     "features": [],
-    "fit": "Turns messy financial PDFs into data people can question in plain language.",
+    "fit": "Turns messy financial PDFs into structured data.",
     "tech": [
       "Python",
       "pdfplumber",
-      "Pandas",
-      "RAG"
-    ],
-    "demo": "",
-    "github": "",
-    "note": "",
-    "image": "",
-    "mockup": ""
-  },
-  {
-    "id": "customer-service-rag",
-    "status": "planned",
-    "title": "Customer Service RAG",
-    "tagline": "FAQ answers from support documents, with sources",
-    "problem": "Support agents and customers search through long policy and FAQ PDFs for one answer.",
-    "what": "RAG over customer service PDFs that answers FAQs with source citations and an \"I don't know\" fallback for anything outside the documents.",
-    "features": [],
-    "fit": "For any support team that answers the same questions every day.",
-    "tech": [
-      "Python",
-      "LangChain",
-      "ChromaDB",
-      "RAG"
+      "Pandas"
     ],
     "demo": "",
     "github": "",

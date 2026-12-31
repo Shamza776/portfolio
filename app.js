@@ -5,8 +5,7 @@
 const PROFILE = {
   email: "sharleenjamoza@gmail.com",
   github: "https://github.com/Shamza776",
-  linkedin: "https://www.linkedin.com/in/sharleen-jamoza/",
-  cv: "assets/Sharleen-Jamoza-CV.pdf"
+  linkedin: "https://www.linkedin.com/in/sharleen-jamoza/"
 };
 /* Projects live in projects.json: add one entry there to add a card. */
 
@@ -19,40 +18,21 @@ document.querySelectorAll("[data-link]").forEach(a => {
   if (k === "email") { a.href = "mailto:" + PROFILE.email; a.textContent = PROFILE.email; return; }
   a.href = PROFILE[k];
   if (!a.textContent.trim()) a.textContent = prettyUrl(PROFILE[k]);
-  if (k === "cv") a.setAttribute("download", "");
 });
 
 const clock = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Mockups shown when a project has no "image" (screenshot) yet
+const routeList = (title, rows) => `
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i><span>${esc(title)}</span></div>
+      <div class="api">${rows.map(([m, path]) => `<p class="call"><b class="${m.toLowerCase()}">${m}</b> ${esc(path)}</p>`).join("")}</div>
+    </div><small>Some of the endpoints</small>`;
 const mockups = {
-  chat: p => `
-    <div class="win">
-      <div class="win-bar"><i></i><i></i><i></i><span>${esc(p.title)}</span></div>
-      <div class="chat">
-        <p class="q">Eleza sheria ya Boyle kuhusu ujazo na shinikizo la gesi.</p>
-        <div class="a"><p>Boyle's law: at constant temperature, the volume of a fixed mass of gas is inversely proportional to its pressure.</p>
-          <div class="srcs"><span>Form 1 notes · Gas laws</span></div></div>
-        <p class="q">What is the capital of Australia?</p>
-        <div class="a idk"><p><b>I don't know.</b> That isn't in your Chemistry notes.</p></div>
-      </div>
-    </div><small>Illustration</small>`,
-  grader: p => `
-    <div class="win">
-      <div class="win-bar"><i></i><i></i><i></i><span>${esc(p.title)} · Rubric results</span></div>
-      <div class="g-rows">
-        ${[["Structure", 80], ["Grammar", 65], ["Argument", 55], ["Coherence", 70]].map(([n, v]) =>
-          `<div class="g-row"><span>${n}</span><div class="g-bar"><b style="width:${v}%"></b></div><em>${v}%</em></div>`).join("")}
-      </div>
-      <div class="g-fb"><b>Strength:</b> clear position in the introduction.<br><b class="fix">Fix:</b> support paragraph 3 with an example.</div>
-    </div><small>Illustration</small>`,
-  web: p => `
-    <div class="win">
-      <div class="win-bar"><i></i><i></i><i></i><span>${esc(p.title)}</span></div>
-      <div class="w-hero"><b>Exchange skills, build community</b><span>Teach what you know. Learn what you don't.</span></div>
-      <div class="w-cards">${["Photography", "Languages", "Coding"].map(t => `<div><i></i>${t}</div>`).join("")}</div>
-    </div><small>Illustration</small>`
+  grader: p => routeList(p.title, [["POST", "/api/auth/login"], ["POST", "/api/essays/upload"], ["POST", "/api/batch/process"], ["GET", "/api/batch/jobs/{job_id}/status"], ["PUT", "/api/essays/{essay_id}/review"], ["GET", "/api/analytics/summary"], ["DELETE", "/api/rubrics/{rubric_id}"]]),
+  routes: p => routeList(p.title, [["POST", "/api/auth/signup"], ["POST", "/api/skills/new"], ["PUT", "/api/skills/:skillId"], ["GET", "/api/messages/:user1/:user2"], ["POST", "/api/messages"]]),
+  stream: p => routeList(p.title, [["POST", "/ask/stream"], ["POST", "/ask"], ["GET", "/topics"], ["GET", "/notes/{chunk_id}"], ["GET", "/images/{image_id}.png"], ["POST", "/quiz"]])
 };
 
 const shot = p => p.image
@@ -76,6 +56,7 @@ function ProjectCard(p) {
       <div class="pact">
         ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Open live demo ${arrow}</a>` : ""}
         ${p.github ? `<a class="btn" href="${esc(p.github)}" target="_blank" rel="noopener">View code on GitHub</a>` : ""}
+        ${p.docs ? `<a class="btn" href="${esc(p.docs)}" target="_blank" rel="noopener">API docs</a>` : ""}
       </div>
       ${p.note ? `<p class="note">${clock}<span>${esc(p.note)}</span></p>` : ""}
     </div>
