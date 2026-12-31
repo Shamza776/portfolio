@@ -1,4 +1,4 @@
-# Sharleen Jamoza – Backend Developer portfolio
+# Sharleen Jamoza – Backend Developer & AI Engineer portfolio
 
 Plain HTML/CSS/JS. No build step. This is the `backend` branch. Keep it separate from `main`.
 

@@ -21,6 +21,7 @@
       "SQLAlchemy",
       "Pydantic",
       "JWT",
+      "Google Gemini",
       "pytest",
       "Docker",
       "GitHub Actions",
@@ -80,6 +81,8 @@
     "tech": [
       "Python",
       "FastAPI",
+      "RAG",
+      "LangChain",
       "Pydantic",
       "ChromaDB",
       "Streaming responses",
